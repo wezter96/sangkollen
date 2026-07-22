@@ -1,0 +1,3 @@
+{
+  "extends": "@sangkollen/config/tsconfig.base.json"
+}
