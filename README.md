@@ -1,6 +1,37 @@
-# sangkollen
+# Sängkollen
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Router, and more.
+Browse bed models from any brand or price range, and read reviews from real
+buyers — where they bought it, what they paid. See
+`docs/superpowers/specs/2026-07-22-sangkollen-mvp-design.md` for the full
+design.
+
+## Setup (do this before the site works)
+
+The frontend talks to Supabase directly — there's no backend server. To get
+a working local/deployed instance:
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In the SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`
+   (the seed data is a starter list only — replace/expand with real,
+   current prices before launch).
+3. In Supabase Auth settings, enable the Google provider if you want
+   "Continue with Google" to work (email magic link works out of the box).
+4. Copy `apps/web/.env.example` to `apps/web/.env` and fill in your
+   project's URL and anon key (Project Settings → API).
+5. For the GitHub Pages deploy to work fully, add the same two values as
+   repo secrets: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+   (Settings → Secrets and variables → Actions). Without them the site
+   still builds and deploys, it just can't load beds/reviews.
+6. In repo Settings → Pages, set Source to "GitHub Actions". The workflow
+   at `.github/workflows/deploy.yml` builds and publishes `apps/web` on
+   every push to `master`.
+
+Regenerate `apps/web/src/lib/database.types.ts` from the real schema once
+the Supabase project exists: `bunx supabase gen types typescript --project-id <id>`.
+
+---
+
+This project was scaffolded with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Router, and more.
 
 ## Features
 

@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+	base: process.env.GITHUB_PAGES ? "/sangkollen/" : "/",
 	server: {
 		port: 3001,
 	},
